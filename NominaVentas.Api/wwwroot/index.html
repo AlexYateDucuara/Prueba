@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingreso · Nómina de Ventas</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="login">
+    <div class="login__caja">
+      <div class="login__titulo">
+        <h1>Nómina de Ventas</h1>
+        <p>Registro de ventas y liquidación de sueldos</p>
+      </div>
+
+      <form id="form-login" class="panel" novalidate>
+        <div id="mensaje" class="mensaje" hidden role="alert"></div>
+
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" name="usuario" autocomplete="username" required autofocus>
+          <p class="ayuda">Vendedores: su número de documento.</p>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Clave</label>
+          <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+        </div>
+
+        <button id="btn-ingresar" class="boton boton--bloque" type="submit">Ingresar</button>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

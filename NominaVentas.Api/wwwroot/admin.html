@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Nómina de Ventas</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <span class="barra__marca">Nómina de Ventas · Administración</span>
+    <div class="barra__usuario">
+      <span id="nombre-usuario"></span>
+      <button id="btn-salir" class="boton boton--claro boton--chico" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <nav class="pestanas" role="tablist">
+      <button class="pestana" role="tab" aria-selected="true" data-panel="panel-nomina">Nómina</button>
+      <button class="pestana" role="tab" aria-selected="false" data-panel="panel-vendedores">Vendedores</button>
+      <button class="pestana" role="tab" aria-selected="false" data-panel="panel-rangos">Porcentajes</button>
+    </nav>
+
+    <div id="mensaje-general" class="mensaje" hidden role="alert"></div>
+
+    <!-- ===================================================== NÓMINA -->
+    <section id="panel-nomina" role="tabpanel">
+      <div class="panel">
+        <div class="fila fila--entre">
+          <div class="fila" style="margin:0">
+            <label for="mes" style="margin:0">Mes</label>
+            <input id="mes" type="month">
+            <span id="estado"></span>
+          </div>
+          <div class="fila" style="margin:0">
+            <button id="btn-cerrar" class="boton" type="button">Cerrar mes y enviar a nómina</button>
+            <button id="btn-integrar" class="boton boton--secundario" type="button" hidden>Reintentar envío a nómina</button>
+            <a id="btn-csv" class="boton boton--secundario" href="#" download>Descargar CSV</a>
+          </div>
+        </div>
+        <p id="info-periodo" class="ayuda" style="margin:0"></p>
+      </div>
+
+      <section class="grid grid--tarjetas" aria-label="Totales">
+        <div class="tarjeta"><div class="tarjeta__titulo">Vendedores liquidados</div><div class="tarjeta__valor" id="t-vendedores">—</div></div>
+        <div class="tarjeta"><div class="tarjeta__titulo">Ventas del mes</div><div class="tarjeta__valor" id="t-ventas">—</div></div>
+        <div class="tarjeta"><div class="tarjeta__titulo">Total a pagar</div><div class="tarjeta__valor" id="t-pagar">—</div></div>
+      </section>
+
+      <div class="panel">
+        <h2>Valores a pagar por vendedor</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Documento</th><th>Vendedor</th>
+                <th class="num">Ventas mes</th>
+                <th class="num">1ª quincena</th><th class="num">2ª quincena</th>
+                <th class="num">Salario básico</th><th class="num">Aux. transporte</th><th class="num">Aux. alimentación</th>
+                <th class="num">Total a pagar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-nomina"></tbody>
+            <tfoot id="pie-nomina"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Historial de cierres</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead><tr><th>Mes</th><th>Estado</th><th>Cerrado</th><th>Enviado a nómina</th><th>Referencia</th></tr></thead>
+            <tbody id="tabla-periodos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== VENDEDORES -->
+    <section id="panel-vendedores" role="tabpanel" hidden>
+      <div class="grid grid--dos">
+        <div class="panel">
+          <h2>Nuevo vendedor</h2>
+          <div id="mensaje-vendedor" class="mensaje" hidden role="status"></div>
+          <form id="form-vendedor" novalidate>
+            <div class="campo">
+              <label for="documento">Documento</label>
+              <input id="documento" name="documento" inputmode="numeric" maxlength="20" required>
+              <p class="ayuda">Será el usuario de ingreso del vendedor.</p>
+            </div>
+            <div class="campo">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" maxlength="150" required>
+            </div>
+            <div class="campo">
+              <label for="clave">Clave inicial</label>
+              <input id="clave" name="clave" type="password" minlength="8" autocomplete="new-password" required>
+              <p class="ayuda">Mínimo 8 caracteres.</p>
+            </div>
+            <button class="boton boton--bloque" type="submit">Crear vendedor</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Vendedores (<span id="cantidad-vendedores">0</span>)</h2>
+          <div class="tabla-scroll">
+            <table>
+              <thead><tr><th>Documento</th><th>Nombre</th><th>Estado</th><th></th></tr></thead>
+              <tbody id="tabla-vendedores"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== RANGOS -->
+    <section id="panel-rangos" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>Tabla de porcentajes</h2>
+        <p class="ayuda">Se aplica sobre las ventas de cada quincena. El devengado se divide en
+          65 % salario básico, 20 % auxilio de transporte y 15 % auxilio de alimentación.</p>
+        <table>
+          <thead><tr><th class="num">Desde</th><th class="num">Hasta</th><th class="num">Porcentaje</th></tr></thead>
+          <tbody id="tabla-rangos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

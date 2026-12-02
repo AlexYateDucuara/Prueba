@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NominaVentas.Api/NominaVentas.Api.csproj" />
+  <Project Path="NominaVentas.Tests/NominaVentas.Tests.csproj" />
+</Solution>

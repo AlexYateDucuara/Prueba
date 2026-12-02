@@ -1,0 +1,172 @@
+:root {
+  --color-primario: #0f5c8c;
+  --color-primario-oscuro: #0b4669;
+  --color-fondo: #f3f6f9;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2933;
+  --color-suave: #616e7c;
+  --color-borde: #d9e2ec;
+  --color-exito: #1f7a4d;
+  --color-exito-fondo: #e3f5ec;
+  --color-alerta: #9a6700;
+  --color-alerta-fondo: #fff4d6;
+  --color-error: #b42318;
+  --color-error-fondo: #fde8e7;
+  --color-info-fondo: #e6f1f8;
+  --radio: 10px;
+  --sombra: 0 1px 3px rgba(16, 42, 67, 0.08), 0 1px 2px rgba(16, 42, 67, 0.04);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--color-texto);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  line-height: 1.45;
+}
+
+h1, h2, h3 { margin: 0 0 .75rem; line-height: 1.2; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1.1rem; }
+
+/* ------------------------------------------------------------ barra superior */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1.5rem;
+  background: var(--color-primario);
+  color: #fff;
+}
+.barra__marca { font-weight: 600; font-size: 1.05rem; }
+.barra__usuario { display: flex; align-items: center; gap: .75rem; font-size: .95rem; }
+
+/* ------------------------------------------------------------ layout */
+.contenedor { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.fila--entre { justify-content: space-between; }
+.grid { display: grid; gap: 1rem; }
+.grid--tarjetas { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 1rem; }
+.grid--dos { grid-template-columns: minmax(280px, 1fr) 2fr; }
+@media (max-width: 860px) { .grid--dos { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1rem 1.15rem;
+}
+.tarjeta__titulo { color: var(--color-suave); font-size: .85rem; margin-bottom: .25rem; }
+.tarjeta__valor { font-size: 1.45rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tarjeta__nota { color: var(--color-suave); font-size: .82rem; margin-top: .3rem; }
+
+/* ------------------------------------------------------------ formularios */
+label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: .3rem; }
+.campo { margin-bottom: .9rem; }
+input {
+  width: 100%;
+  padding: .55rem .7rem;
+  font: inherit;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus { outline: 2px solid rgba(15, 92, 140, .35); border-color: var(--color-primario); }
+input[type="month"] { width: auto; }
+.ayuda { color: var(--color-suave); font-size: .8rem; margin-top: .25rem; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.boton:hover { background: var(--color-primario-oscuro); }
+.boton:disabled { opacity: .55; cursor: not-allowed; }
+.boton--secundario { background: #fff; color: var(--color-primario); }
+.boton--secundario:hover { background: var(--color-info-fondo); }
+.boton--peligro { background: #fff; color: var(--color-error); border-color: #f1b5b0; }
+.boton--peligro:hover { background: var(--color-error-fondo); }
+.boton--claro { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.boton--claro:hover { background: rgba(255,255,255,.12); }
+.boton--chico { padding: .3rem .65rem; font-size: .85rem; }
+.boton--bloque { width: 100%; }
+
+/* ------------------------------------------------------------ tablas */
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: .55rem .65rem; border-bottom: 1px solid var(--color-borde); text-align: left; white-space: nowrap; }
+th { color: var(--color-suave); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .02em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 700; border-top: 2px solid var(--color-borde); }
+tr.destacado td { font-weight: 700; background: var(--color-info-fondo); }
+.vacio { color: var(--color-suave); text-align: center; padding: 1.25rem; }
+
+/* ------------------------------------------------------------ etiquetas y mensajes */
+.etiqueta {
+  display: inline-block;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.etiqueta--abierto { background: var(--color-info-fondo); color: var(--color-primario); }
+.etiqueta--cerrado { background: var(--color-alerta-fondo); color: var(--color-alerta); }
+.etiqueta--integrado { background: var(--color-exito-fondo); color: var(--color-exito); }
+.etiqueta--inactivo { background: #eef1f4; color: var(--color-suave); }
+
+.mensaje { padding: .7rem .9rem; border-radius: 8px; margin-bottom: 1rem; font-size: .92rem; }
+.mensaje--error { background: var(--color-error-fondo); color: var(--color-error); }
+.mensaje--exito { background: var(--color-exito-fondo); color: var(--color-exito); }
+.mensaje--info { background: var(--color-info-fondo); color: var(--color-primario-oscuro); }
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------ pestañas */
+.pestanas { display: flex; gap: .25rem; border-bottom: 1px solid var(--color-borde); margin-bottom: 1rem; }
+.pestana {
+  padding: .6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-suave);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+.pestana[aria-selected="true"] { color: var(--color-primario); border-bottom-color: var(--color-primario); }
+
+/* ------------------------------------------------------------ login */
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.login__caja { width: 100%; max-width: 380px; }
+.login__titulo { text-align: center; margin-bottom: 1.25rem; }
+.login__titulo p { color: var(--color-suave); margin: .25rem 0 0; }
+
+details summary { cursor: pointer; font-weight: 600; }

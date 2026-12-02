@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis ventas · Nómina de Ventas</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <span class="barra__marca">Nómina de Ventas</span>
+    <div class="barra__usuario">
+      <span id="nombre-usuario"></span>
+      <button id="btn-salir" class="boton boton--claro boton--chico" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="fila fila--entre">
+      <h1>Mis ventas y devengado</h1>
+      <div class="fila" style="margin:0">
+        <label for="mes" style="margin:0">Mes</label>
+        <input id="mes" type="month">
+        <span id="estado"></span>
+      </div>
+    </div>
+
+    <div id="mensaje-general" class="mensaje" hidden role="alert"></div>
+
+    <section class="grid grid--tarjetas" aria-label="Resumen">
+      <div class="tarjeta">
+        <div class="tarjeta__titulo">Ventas del mes</div>
+        <div class="tarjeta__valor" id="t-ventas">—</div>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo">Total devengado del mes</div>
+        <div class="tarjeta__valor" id="t-devengado">—</div>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo" id="t-quincena-titulo">Quincena actual</div>
+        <div class="tarjeta__valor" id="t-quincena">—</div>
+        <div class="tarjeta__nota" id="t-siguiente"></div>
+      </div>
+    </section>
+
+    <div class="grid grid--dos">
+      <section class="panel" aria-labelledby="titulo-registrar">
+        <h2 id="titulo-registrar">Registrar venta</h2>
+        <div id="mensaje-venta" class="mensaje" hidden role="status"></div>
+        <form id="form-venta" novalidate>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="valor">Valor de la venta ($)</label>
+            <input id="valor" name="valor" type="number" min="1" step="0.01" inputmode="decimal" required placeholder="Ej. 350000">
+          </div>
+          <button id="btn-registrar" class="boton boton--bloque" type="submit">Registrar venta</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-detalle">
+        <h2 id="titulo-detalle">Detalle del devengado</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th class="num" id="th-q1">1ª quincena</th>
+                <th class="num" id="th-q2">2ª quincena</th>
+                <th class="num">Total mes</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-detalle"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="titulo-ventas">
+      <h2 id="titulo-ventas">Ventas registradas</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th class="num">Valor</th><th>Registrada</th><th></th></tr>
+          </thead>
+          <tbody id="tabla-ventas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary>Tabla de porcentajes por quincena</summary>
+        <p class="ayuda">El porcentaje se aplica sobre el total vendido en cada quincena.
+          El devengado se divide en 65 % salario básico, 20 % auxilio de transporte y 15 % auxilio de alimentación.</p>
+        <table>
+          <thead><tr><th class="num">Desde</th><th class="num">Hasta</th><th class="num">Porcentaje</th></tr></thead>
+          <tbody id="tabla-rangos"></tbody>
+        </table>
+      </details>
+    </section>
+  </main>
+
+  <script type="module" src="/js/vendedor.js"></script>
+</body>
+</html>
