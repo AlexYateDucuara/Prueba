@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>nomina-ventas-api-6f1c2a8e</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
