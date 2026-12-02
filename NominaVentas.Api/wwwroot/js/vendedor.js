@@ -62,7 +62,9 @@ function mostrarDevengado(d) {
   // Tarjeta de la quincena en curso (o la última del mes si se consulta un mes pasado)
   const q = d.quincenas.find(x => x.quincena === d.quincenaActual) ?? q2;
   $('t-quincena-titulo').textContent = d.quincenaActual ? `Quincena actual (${q.quincena}ª)` : `${q.quincena}ª quincena`;
-  $('t-quincena').textContent = `${pesos(q.devengado.total)} · ${porcentaje(q.porcentaje)}`;
+  $('t-quincena').textContent = q.totalVentas > 0
+    ? `${pesos(q.devengado.total)} · ${porcentaje(q.porcentaje)}`
+    : pesos(0);
   $('t-siguiente').textContent = d.siguienteRango
     ? `Te faltan ${pesos(d.siguienteRango.faltante)} en ventas para subir al ${porcentaje(d.siguienteRango.porcentaje)}.`
     : (d.quincenaActual && mesAbierto ? 'Estás en el porcentaje máximo.' : '');
@@ -77,7 +79,7 @@ function mostrarDevengado(d) {
 
   $('tabla-detalle').innerHTML = [
     fila('Ventas', x => pesos(x ? x.totalVentas : d.totalVentasMes)),
-    fila('Porcentaje aplicado', x => x ? porcentaje(x.porcentaje) : ''),
+    fila('Porcentaje aplicado', x => x ? porcentajeSiHayVentas(x) : ''),
     fila('Salario básico (65 %)', x => pesos((x ? x.devengado : d.totalMes).salarioBasico)),
     fila('Auxilio de transporte (20 %)', x => pesos((x ? x.devengado : d.totalMes).auxilioTransporte)),
     fila('Auxilio de alimentación (15 %)', x => pesos((x ? x.devengado : d.totalMes).auxilioAlimentacion)),
@@ -91,6 +93,9 @@ function mostrarDevengado(d) {
     ocultarMensaje(mensajeVenta);
   }
 }
+
+// Una quincena sin ventas no tiene porcentaje aplicado: se muestra "—" en vez del 20 % del primer rango
+const porcentajeSiHayVentas = q => (q.totalVentas > 0 ? porcentaje(q.porcentaje) : '—');
 
 function mostrarVentas(ventas) {
   $('tabla-ventas').innerHTML = ventas.length === 0
